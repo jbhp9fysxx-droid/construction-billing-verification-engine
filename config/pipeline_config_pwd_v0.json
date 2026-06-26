@@ -1,0 +1,103 @@
+{
+  "job_name": "pwd_bill_validation_v0",
+
+  "storage": {
+    "type": "local"
+  },
+
+  "runtime": {
+    "base_dir": "runtime/clients",
+    "industry": "pwd"
+  },
+
+  "files": {
+    "boq_file": "boq_master_current.csv",
+    "ledger_file": "cumulative_ledger.csv",
+    "target_file": "ra_clean.csv",
+    "exception_file": "exceptions.csv"
+  },
+
+  "file_validation": {
+    "allowed_extensions": [".csv"],
+    "validate_filename": true
+  },
+
+  "schema": {
+    "boq_expected_columns": [
+      "project_id",
+      "item_code",
+      "item_desc",
+      "uom",
+      "approved_qty",
+      "contract_rate"
+    ],
+    "ra_expected_columns": [
+      "project_id",
+      "ra_bill_no",
+      "bill_period_start_date",
+      "bill_period_end_date",
+      "item_code",
+      "claimed_qty",
+      "claimed_rate",
+      "claimed_amount"
+    ],
+    "allow_extra_columns": true
+  },
+
+  "tolerance": {
+    "amount_tolerance": 1.0,
+    "rate_tolerance": 0.01
+  },
+  
+  "severity_classification": {
+  "BOQ_QTY_EXCEEDED": {
+    "severity": "Critical",
+    "title": "BOQ Quantity Exceeded",
+    "description": "Total claimed quantity after this submission exceeds the approved BOQ quantity."
+  },
+  "ITEM_NOT_IN_BOQ": {
+    "severity": "Critical",
+    "title": "Item Not Found in BOQ",
+    "description": "The RA bill contains an item that is not present in the approved BOQ master."
+  },
+  "RATE_MISMATCH": {
+    "severity": "Major",
+    "title": "Rate Mismatch",
+    "description": "Claimed rate does not match the approved BOQ contract rate."
+  },
+  "ARITHMETIC_MISMATCH": {
+    "severity": "Minor",
+    "title": "Arithmetic Mismatch",
+    "description": "Claimed amount does not match claimed quantity multiplied by claimed rate."
+  },
+  "INVALID_NUMERIC_VALUE": {
+    "severity": "Minor",
+    "title": "Invalid Numeric Value",
+    "description": "One or more numeric fields contain invalid values."
+  },
+  "INVALID_NUMERIC_VALUE_IN_LEDGER": {
+    "severity": "Minor",
+    "title": "Invalid Numeric Value in Ledger",
+    "description": "Existing cumulative ledger contains invalid numeric values."
+  },
+  "INVALID_ROW_STRUCTURE": {
+    "severity": "Minor",
+    "title": "Invalid Row Structure",
+    "description": "The row is missing one or more required column values."
+  },
+  "BACKDATED_SUBMISSION": {
+    "severity": "Warning",
+    "title": "Backdated Submission",
+    "description": "The submitted RA bill period is older than the latest processed billing period."
+  }
+  },
+
+  "rule_pack": {
+    "name": "PWD_BILL_VERIFICATION",
+    "version": "1.0.0"
+  },
+
+  "logging": {
+    "level": "INFO"
+  }
+}

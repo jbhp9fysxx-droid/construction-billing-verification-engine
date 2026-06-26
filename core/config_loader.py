@@ -1,0 +1,16 @@
+import json
+import os
+
+def load_config(config_path):
+    config_reject_reason=[]   
+    if not os.path.exists(config_path):
+        config_reject_reason.append("No config file exists")
+        return 1, config_reject_reason
+    
+    try:
+        with open(config_path,'r') as config: 
+            pipeline_config=json.load(config)
+            return 0,pipeline_config
+    except json.JSONDecodeError:
+        config_reject_reason.append("Invalid Json file")
+        return 1, config_reject_reason
